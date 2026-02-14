@@ -1,4 +1,6 @@
 using Microsoft.EntityFrameworkCore;
+using ClassLibrary.Entities;
+using ClassLibrary.DTOs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,7 +24,7 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     ));
 
 // REGISTER YOUR HERO SERVICE
-builder.Services.AddScoped<CharacterService>();
+builder.Services.AddScoped<EmployeeService>();
 
 
 

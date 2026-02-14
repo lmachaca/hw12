@@ -1,10 +1,10 @@
 ﻿namespace ClassLibrary.Enums;
 
-public enum CharacterType
+public enum EmployeeJobTitle
 {
-    Warrior,
-    Mage,
-    Archer,
-    Rogue
+   SoftwareEngineer,
+    ProductManager,
+    DataScientist,
+    UXDesigner,
 }
 

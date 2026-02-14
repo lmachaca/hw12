@@ -2,28 +2,51 @@
 
 @inherits IndexBase
 
-<h3>Characters</h3>
+<h3>Employees</h3>
 
-@if (Characters == null)
+@if (Employees == null)
 {
     <p>Loading...</p>
 }
-else if (Characters.Count == 0)
+else if (Employees.Count == 0)
 {
-    <p>No characters found.</p>
+    <p>No employees found.</p>
 }
 else
 {
-    foreach (var character in Characters)
-    {
-        <div class="mb-3">
-            <p><strong>ID:</strong> @character.Id</p>
-            <p><strong>Name:</strong> @character.Name</p>
-            <p><strong>Class:</strong> @character.Class</p>
-        </div>
-    }
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>First Name</th>
+                <th>Last Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Job Title</th>
+                <th>Salary</th>
+                <th>Hire Date</th>
+                <th>Active</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var employee in Employees)
+            {
+                <tr>
+                    <td>@employee.employee_id</td>
+                    <td>@employee.first_name</td>
+                    <td>@employee.last_name</td>
+                    <td>@employee.email</td>
+                    <td>@(employee.phone ?? "N/A")</td>
+                    <td>@(employee.job_title ?? "N/A")</td>
+                    <td>@(employee.salary?.ToString("C") ?? "N/A")</td>
+                    <td>@employee.hire_date.ToShortDateString()</td>
+                    <td>@(employee.is_active ? "Yes" : "No")</td>
+                    </tr>
+            }
+        </tbody>
+    </table>
 }
 
-<button class="btn btn-primary" @onclick="LoadCharacters">
+<button class="btn btn-primary" @onclick="LoadEmployees">
     Reload
 </button>

@@ -15,28 +15,82 @@ using Microsoft.AspNetCore.Mvc;
 //
 
 [ApiController] // Enables automatic model validation & API behavior
-[Route("api/characters")] // Base route for this controller
-public class CharacterController : ControllerBase
+[Route("api/employees")] // Base route for this controller
+public class EmployeeController : ControllerBase
 {
     // Service that contains the business/data logic
-    private readonly CharacterService _characterService;
+    private readonly EmployeeService _employeService;
 
     // Constructor Injection:
-    // ASP.NET gives us CharacterService automatically via Dependency Injection
-    public CharacterController(CharacterService characterService)
+    // ASP.NET gives us EmployeeService automatically via Dependency Injection
+    public EmployeeController(EmployeeService employeService)
     {
-        _characterService = characterService;
+        _employeService = employeService;
     }
 
-    // GET: api/characters
-    // Returns a list of characters to the client
-    [HttpGet]
-    public async Task<ActionResult<List<CharacterDTO>>> GetCharacters()
+    // GET: api/employees/Employee
+    // Returns a list of employees to the client
+    [HttpGet("Employee")]
+    public async Task<ActionResult<List<EmployeDTO>>> GetEmployees()
     {
-        // Ask the service for character data
-        var characters = await _characterService.GetCharactersAsync();
+        // Ask the service for employee data
+        var employe = await _employeService.GetEmployeeAsync();  // ✅ No parameter
 
         // Return HTTP 200 OK with JSON data
-        return Ok(characters);
+        return Ok(employe);
+    }
+
+    // GET: api/employees/{id}
+    // Returns a single employee by ID
+    [HttpGet("{id:guid}")]
+    public async Task<ActionResult<EmployeDTO>> GetEmployeeById(Guid id)
+    {
+        var employee = await _employeService.GetEmployeeByIdAsync(id);
+
+        if (employee is null)
+        {
+            return NotFound();
+        }
+
+        return Ok(employee);
+    }
+
+    // POST: api/employees/new/employee
+    // Creates a new employee
+    [HttpPost("new/employee")]
+    public async Task<ActionResult<EmployeDTO>> CreateEmploye(CreateEmployeDTO newEmployee)
+    {
+        var createdEmployee = await _employeService.CreateEmployeeAsync(newEmployee);
+        return CreatedAtAction(nameof(GetEmployeeById), new { id = createdEmployee.employee_id }, createdEmployee);
+    }
+
+    // PUT: api/employees/{id}
+    // Updates an existing employee
+    [HttpPut("{id:guid}")]
+    public async Task<ActionResult<EmployeDTO>> UpdateEmploye(Guid id, CreateEmployeDTO updatedEmploye)
+    {
+        var employe = await _employeService.UpdateEmployeeAsync(id, updatedEmploye);
+
+        if (employe is null)
+        {
+            return NotFound();
+        }
+
+        return Ok(employe);
+    }
+
+    // DELETE: api/employees/{id}
+    // Deletes an employee
+    [HttpDelete("{id:guid}")]
+    public async Task<ActionResult> DeleteEmploye(Guid id)
+    {
+        var result = await _employeService.DeleteEmployeeAsync(id);
+
+        if (!result)
+        {
+            return NotFound();
+        }
+
+        return NoContent();
     }
 }
